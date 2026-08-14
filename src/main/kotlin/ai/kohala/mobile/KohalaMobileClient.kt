@@ -178,6 +178,14 @@ class KohalaMobileClient(
     suspend fun tokenBalance(): TokenBalance = TokenBalance(getJson("api/token-balance"))
 
     /**
+     * `GET /api/mobile/credit-balance` — balance of the caller's own
+     * billing scope (team wallet for team members, else the personal
+     * wallet) in user-facing **credits** (1 credit = `tokensPerCredit`
+     * raw tokens; the conversion matches every web surface).
+     */
+    suspend fun creditBalance(): CreditBalance = CreditBalance(getJson("api/mobile/credit-balance"))
+
+    /**
      * `GET /api/lani-meta/feature` — whether Lani chat is enabled for this
      * account.
      */

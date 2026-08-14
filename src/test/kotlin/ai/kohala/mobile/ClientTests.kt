@@ -30,7 +30,23 @@ object ClientTests {
         "decideApprovalBody" to ::decideApprovalBody,
         "canvasAndReportPaths" to ::canvasAndReportPaths,
         "slugEncoding" to ::slugEncoding,
+        "creditBalanceParses" to ::creditBalanceParses,
     )
+
+    private fun creditBalanceParses() = runBlocking {
+        val t = MockTransport()
+        t.stub(
+            200,
+            """{"scope":"personal","credits":42.5,"monthlyAllocationCredits":100,"tokensPerCredit":1000}""",
+        )
+        val balance = makeClient(t).creditBalance()
+        assertEquals("personal", balance.scope, "scope")
+        assertEquals(42.5, balance.credits, "credits")
+        assertEquals(100.0, balance.monthlyAllocationCredits, "monthlyAllocationCredits")
+        assertEquals(1000.0, balance.tokensPerCredit, "tokensPerCredit")
+        assertEquals("/api/mobile/credit-balance", t.lastRequest!!.path(), "path")
+        assertEquals("GET", t.lastRequest!!.method, "method")
+    }
 
     private fun conversationsParsesList() = runBlocking {
         val t = MockTransport()

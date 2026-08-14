@@ -27,7 +27,7 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("com.github.alokkohala:kohala-android:1.0.0")
+    implementation("com.github.alokkohala:kohala-android:1.1.0")
 }
 ```
 
@@ -80,6 +80,12 @@ client.decideApproval(id = 12, approve = true)
 // Render a koan in a WebView (the two /render routes are the only ones
 // that accept ?mobile_token= as a query parameter):
 webView.loadUrl(client.koanRenderUrl("my-koan"))
+
+// User-facing credit balance (1 credit = balance.tokensPerCredit raw
+// tokens; same conversion as the web app). scope is "team" when the
+// caller bills to a team wallet, else "personal":
+val balance = client.creditBalance()
+println("${balance.credits} of ${balance.monthlyAllocationCredits} credits")
 ```
 
 ## Error handling

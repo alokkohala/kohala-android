@@ -230,3 +230,24 @@ data class TokenBalance(val raw: JsonElement) {
             ?: raw["tokens"].numberValue
             ?: raw["tokenBalance"].numberValue
 }
+
+/**
+ * Result of `GET /api/mobile/credit-balance` — the caller's balance in
+ * user-facing **credits** (1 credit = [tokensPerCredit] raw tokens).
+ */
+data class CreditBalance(
+    /** Full raw payload for fields not modeled here. */
+    val raw: JsonElement,
+) {
+    /** `"team"` when the caller bills to a team wallet, else `"personal"`. */
+    val scope: String? = raw["scope"].stringValue
+
+    /** Current balance in credits. */
+    val credits: Double? = raw["credits"].numberValue
+
+    /** Monthly allocation in credits (0 when the plan has none). */
+    val monthlyAllocationCredits: Double? = raw["monthlyAllocationCredits"].numberValue
+
+    /** Raw tokens per credit (conversion factor used by the server). */
+    val tokensPerCredit: Double? = raw["tokensPerCredit"].numberValue
+}
