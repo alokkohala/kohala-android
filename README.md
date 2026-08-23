@@ -27,7 +27,7 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("com.github.alokkohala:kohala-android:1.1.0")
+    implementation("com.github.alokkohala:kohala-android:1.1.1")
 }
 ```
 
